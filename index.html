@@ -45,7 +45,9 @@
   .lead{color:var(--muted); font-size:13.5px; max-width:52ch; margin:8px auto 0;}
 
   .doors{display:grid; grid-template-columns:repeat(2,1fr); gap:16px; width:100%;}
-  @media (max-width:560px){ .doors{grid-template-columns:1fr;} }
+  .per{display:inline-flex;align-items:center;gap:10px;margin-right:14px}
+@media (max-width:560px){ .doors .door .eq{flex-direction:column;align-items:flex-start;gap:12px} .per{margin-right:0} }
+@media (max-width:560px){ .doors{grid-template-columns:1fr;} }
 
   .door{position:relative; display:flex; flex-direction:column; gap:10px;
     padding:22px 20px 20px; border-radius:16px; text-decoration:none; color:inherit;
@@ -118,8 +120,8 @@
         <h2>Departamento Psicológico</h2>
         <p>Terapia cognitivo-conductual, diario de sueño y titulación de la ventana. Cada profesional accede a sus pacientes asignados.</p>
         <div class="eq">
-          <img class="av" src="/img/equipo/mamen.webp" alt=""><span class="who">Mamen Sánchez<small>Psicóloga sanitaria</small></span>
-          <img class="av" style="margin-left:6px" src="/img/equipo/ana-paula.webp" alt=""><span class="who">Ana Paula Ruiz Vila<small>Psicóloga sanitaria</small></span>
+          <span class="per"><img class="av" src="/img/equipo/mamen.webp" alt=""><span class="who">Mamen Sánchez<small>Psicóloga sanitaria</small></span></span>
+          <span class="per"><img class="av" src="/img/equipo/ana-paula.webp" alt=""><span class="who">Ana Paula Ruiz Vila<small>Psicóloga sanitaria</small></span></span>
         </div>
         <span class="go">Entrar →</span>
       </a>
