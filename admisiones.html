@@ -116,7 +116,7 @@ function pantallaRevisar(d){
 }
 function pantallaHecho(r,d,subidos,fallos){
   const url="https://app.academiaonlineinsomnio.com/paciente?alta="+r.codigo;
-  const txt=`Hola ${r.apodo}, te damos la bienvenida a Sueño Profundo. Este es tu enlace para entrar en tu área privada: ${url}\nSolo tienes que elegir tu contraseña. Si te lo pide, tu código es ${r.codigo}. Caduca en 7 días y sirve una sola vez.\nAl entrar verás los documentos que tienes que firmar antes de tu primera consulta. Son unos minutos.`;
+  const txt=`Hola ${r.apodo}, te damos la bienvenida a Sueño Profundo. Este es tu enlace para entrar en tu área privada: ${url}\nSolo tienes que elegir tu contraseña. Si te lo pide, tu código es ${r.codigo}. Caduca en 7 días y sirve una sola vez.\nAl entrar verás los documentos que tienes que firmar antes de tu primera consulta. Son unos minutos.\nPara volver a entrar más adelante: https://app.academiaonlineinsomnio.com/paciente con tu correo y tu contraseña.`;
   let tel=d.telefono.replace(/\D/g,"");if(tel.length===9)tel="34"+tel;
   app.innerHTML=`<div class="card"><h1>Admisión hecha ✓</h1>
   <dl class="res"><dt>Paciente</dt><dd>${esc(r.nombre)}</dd><dt>Programa</dt><dd>${esc(r.programa)}</dd><dt>Psicóloga asignada</dt><dd>${esc(r.psicologa||"Pendiente: la asignará la dirección")}</dd>
