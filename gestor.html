@@ -564,7 +564,7 @@ function protNoches(diary,desde,hasta){let n=0;for(let d=desde;d<=hasta;d=protAd
 function protIsiPedido(id){try{const v=localStorage.getItem("protIsiPedido:"+id);return v&&daysBetween(v,todayISO())<3}catch(e){return!1}}
 window.protMarcarIsi=function(id){try{localStorage.setItem("protIsiPedido:"+id,todayISO())}catch(e){}renderMain()};
 async function protTareas(){const hoy=todayISO(),prog=await progCargar(),asg=await _asignaciones(),psis=await _psicologos(),A={},N={};asg.forEach(a=>{A[a.paciente_id]||(A[a.paciente_id]=a.psicologo_user_id)});psis.forEach(p=>{N[p.user_id]=p.nombre_profesional||"Psicóloga"});const T=[];
-for(const p of patients){const g=prog[p.id];if(!g||!g.inicio||!g.fin||hoy<g.inicio||hoy>g.fin)continue;const ses=(await safeGet("patient:"+p.id+":sessions")||[]).filter(s=>s&&s.fecha).sort((a,b)=>a.fecha.localeCompare(b.fecha)),ult=ses[ses.length-1];if(ult&&("Cierre / Alta"===ult.tipo||"Alta / seguimiento"===ult.fase))continue;
+for(const p of patients){const q0=parseInt(String(p.id||"").split("_")[1],10);if(isNaN(q0)||q0<PROT_AVISOS)continue;const g=prog[p.id];if(!g||!g.inicio||!g.fin||hoy<g.inicio||hoy>g.fin)continue;const ses=(await safeGet("patient:"+p.id+":sessions")||[]).filter(s=>s&&s.fecha).sort((a,b)=>a.fecha.localeCompare(b.fecha)),ult=ses[ses.length-1];if(ult&&("Cierre / Alta"===ult.tipo||"Alta / seguimiento"===ult.fase))continue;
 const psi=A[p.id]||null,nombre=p.nombre||"(sin nombre)",W=Math.floor(daysBetween(g.inicio,hoy)/7)+1,sem=[];
 for(let w=Math.max(1,W-3);w<=W;w++){const ws=protAdd(g.inicio,7*(w-1)),we=protAdd(ws,6);if(w<W&&we<PROT_DESDE)continue;sem.push({w,ws,we,hecha:!1})}
 if(sem.length){ses.filter(s=>s.fecha>=sem[0].ws).forEach(s=>{const k=sem.find(x=>!x.hecha&&x.ws<=s.fecha);k&&(k.hecha=!0)})}
