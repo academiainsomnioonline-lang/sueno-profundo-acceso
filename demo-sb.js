@@ -103,6 +103,7 @@ document.addEventListener('DOMContentLoaded',function(){ var b=document.createEl
       const envios=DB.portal_envios.filter(e=>e.paciente_id===pid).map(e=>({tipo:e.tipo,clave:e.clave,datos:e.tipo==='escala'?{k:e.datos.k}:e.datos,en:e.actualizado_en}));
       const cfg=(DB.meta.find(m=>m.clave==='portal_config')||{data:{v:{}}}).data.v;
       return {escalas:esc,envios,config:cfg||{},alta:false,hoy:today}; },
+    portal_mi_diario(){ const yo=RPC.portal_yo(); if(!yo) return null; return DB.portal_envios.filter(e=>e.paciente_id===yo.paciente_id&&e.tipo==='diario').sort((a,b)=>b.clave.localeCompare(a.clave)).map(e=>({clave:e.clave,datos:e.datos})); },
     portal_enviar({p_tipo,p_clave,p_datos}){ const yo=RPC.portal_yo(); if(!yo) throw new Error('sin acceso');
       if(p_tipo==='consentimiento' && DB.portal_envios.some(e=>e.paciente_id===yo.paciente_id&&e.tipo===p_tipo&&e.clave===p_clave)) throw new Error('ya firmado');
       if(p_tipo==='consentimiento') p_datos=Object.assign({},p_datos,{firmado_en:new Date().toISOString(),email:'pac@x.com'});
